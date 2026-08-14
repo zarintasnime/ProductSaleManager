@@ -1,0 +1,45 @@
+<div
+  class="picker"
+  [class.picker--dragging]="dragging()"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+  (drop)="onDrop($event)"
+>
+  <div class="picker__preview">
+    @if (previewUrl()) {
+      <img class="picker__image" [src]="previewUrl()" alt="Product image preview" />
+    } @else {
+      <div class="picker__blank">
+        <app-icon name="image" [size]="26" />
+        <span>Drop an image here</span>
+      </div>
+    }
+  </div>
+
+  <div class="picker__controls">
+    <label class="btn btn--ghost btn--sm picker__choose">
+      <app-icon name="upload" [size]="14" />
+      {{ previewUrl() ? 'Replace image' : 'Choose image' }}
+      <input
+        class="visually-hidden"
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        [disabled]="disabled()"
+        (change)="onFileInput($event)"
+      />
+    </label>
+
+    @if (previewUrl()) {
+      <button
+        type="button"
+        class="btn btn--quiet btn--sm"
+        [disabled]="disabled()"
+        (click)="cleared.emit()"
+      >
+        Remove
+      </button>
+    }
+  </div>
+
+  <p class="picker__caption">{{ caption() }}</p>
+</div>

@@ -1,0 +1,40 @@
+<div class="editor">
+  @if (sales().controls.length === 0) {
+    <p class="editor__empty">
+      No sale lines yet. Add one for every batch you have sold — the dashboard totals come
+      straight from these rows.
+    </p>
+  } @else {
+    <div class="editor__head">
+      <span class="eyebrow">Date sold</span>
+      <span class="eyebrow">Units</span>
+      <span></span>
+    </div>
+
+    @for (row of sales().controls; track row; let i = $index) {
+      <div class="editor__row" [formGroup]="row">
+        <input class="input" type="date" formControlName="date" [attr.max]="maxDate() || null" />
+
+        <input class="input input--mono" type="number" formControlName="quantity" min="1" step="1" />
+
+        <button
+          type="button"
+          class="btn btn--quiet btn--icon"
+          [attr.aria-label]="'Remove sale line ' + (i + 1)"
+          (click)="removeRow.emit(i)"
+        >
+          <app-icon name="close" [size]="15" />
+        </button>
+      </div>
+
+      @if (row.controls.quantity.touched && row.controls.quantity.invalid) {
+        <p class="field__error">Enter at least 1 unit.</p>
+      }
+    }
+  }
+
+  <button type="button" class="btn btn--ghost btn--sm editor__add" (click)="addRow.emit()">
+    <app-icon name="plus" [size]="14" />
+    Add sale line
+  </button>
+</div>

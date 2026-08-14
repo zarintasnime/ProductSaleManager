@@ -1,0 +1,15 @@
+<div class="card" [attr.data-tone]="tone()">
+  <span class="card__icon"><app-icon [name]="icon()" [size]="17" /></span>
+
+  <p class="eyebrow">{{ label() }}</p>
+
+  @if (loading()) {
+    <div class="skeleton card__ghost"></div>
+  } @else {
+    <p class="card__value mono">{{ value() }}</p>
+  }
+
+  @if (footnote()) {
+    <p class="card__foot">{{ footnote() }}</p>
+  }
+</div>

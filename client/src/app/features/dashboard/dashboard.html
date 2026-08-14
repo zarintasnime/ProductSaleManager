@@ -1,0 +1,111 @@
+<section class="page">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Overview</p>
+      <h1 class="page__title">What's moving</h1>
+      <p class="page__lead">
+        Live numbers from the catalogue. Every figure below is computed from the sale lines you
+        record on each product.
+      </p>
+    </div>
+
+    <a class="btn btn--primary" routerLink="/products/new">
+      <app-icon name="plus" [size]="16" />
+      Add product
+    </a>
+  </header>
+
+  <div class="stats">
+    <app-stat-card
+      label="Products"
+      icon="products"
+      tone="neutral"
+      [value]="(stats()?.totalProducts ?? 0) + ''"
+      [loading]="statsLoading()"
+      [footnote]="(stats()?.onSaleProducts ?? 0) + ' currently on sale'"
+    />
+
+    <app-stat-card
+      label="Units sold"
+      icon="layers"
+      tone="positive"
+      [value]="stats()?.totalUnitsSold | units"
+      [loading]="statsLoading()"
+      footnote="Across all recorded sale lines"
+    />
+
+    <app-stat-card
+      label="Listed value"
+      icon="wallet"
+      tone="accent"
+      [value]="stats()?.inventoryValue | money: true"
+      [loading]="statsLoading()"
+      [footnote]="'Average price ' + (stats()?.averagePrice | money)"
+    />
+
+    <app-stat-card
+      label="Top seller"
+      icon="trending"
+      tone="sale"
+      [value]="stats()?.topSellingProduct ?? '—'"
+      [loading]="statsLoading()"
+      footnote="Highest lifetime turnover"
+    />
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <div class="panel__header">
+        <app-icon name="trending" [size]="16" />
+        <h2>Turnover leaders</h2>
+      </div>
+
+      <div class="panel__body">
+        @if (loading() && !hasProducts()) {
+          <div class="stack">
+            @for (item of [0, 1, 2, 3, 4]; track item) {
+              <div class="skeleton leader__ghost"></div>
+            }
+          </div>
+        } @else if (!hasProducts()) {
+          <p class="muted-note">Add a product and record a sale to see the leaderboard.</p>
+        } @else {
+          <ol class="leaders">
+            @for (product of bestSellers(); track product.productId) {
+              <li class="leader">
+                <span class="leader__name">{{ product.productName }}</span>
+                <span class="leader__track">
+                  <span class="leader__fill" [style.width.%]="barWidth(product.totalUnitsSold)"></span>
+                </span>
+                <span class="leader__value mono">{{ product.totalUnitsSold | units }}</span>
+              </li>
+            }
+          </ol>
+        }
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__header">
+        <app-icon name="calendar" [size]="16" />
+        <h2>Latest sales</h2>
+      </div>
+
+      <div class="panel__body">
+        @if (recentSales().length === 0) {
+          <p class="muted-note">No sale lines recorded yet.</p>
+        } @else {
+          <ul class="sales">
+            @for (entry of recentSales(); track entry.sale.saleId) {
+              <li class="sale">
+                <span class="sale__date mono">{{ entry.sale.date | date: 'd MMM' }}</span>
+                <span class="sale__name">{{ entry.product.productName }}</span>
+                <span class="chip chip--positive">{{ entry.sale.quantity | units }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+</section>

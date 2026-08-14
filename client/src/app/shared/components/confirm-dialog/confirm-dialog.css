@@ -1,0 +1,47 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  background: var(--scrim);
+  backdrop-filter: blur(3px);
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+.dialog {
+  width: min(420px, 100%);
+  padding: var(--sp-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+  animation: rise-in var(--dur) var(--ease-out);
+}
+
+.dialog__title {
+  font-size: var(--text-md);
+  margin-bottom: var(--sp-2);
+}
+
+.dialog__message {
+  font-size: var(--text-sm);
+  color: var(--text-dim);
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

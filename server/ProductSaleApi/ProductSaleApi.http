@@ -1,0 +1,56 @@
+@host = http://localhost:5113
+
+### List every product with its sales
+GET {{host}}/api/products
+Accept: application/json
+
+### Search by name
+GET {{host}}/api/products?search=book
+Accept: application/json
+
+### Only products currently on sale
+GET {{host}}/api/products?onSale=true
+Accept: application/json
+
+### Dashboard metrics
+GET {{host}}/api/products/stats
+Accept: application/json
+
+### Single product
+GET {{host}}/api/products/1
+Accept: application/json
+
+### Create a product (size: 1 = Small, 2 = Medium, 3 = Large)
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "productName": "Aurora Ultrabook 13",
+  "price": 89900,
+  "size": 1,
+  "onSale": true,
+  "sales": [
+    { "date": "2026-07-11", "quantity": 12 }
+  ]
+}
+
+### Update a product (omit a saleId to insert, drop a line to delete it)
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{
+  "productName": "MacBook Air 13\" M1",
+  "price": 109900,
+  "size": 1,
+  "onSale": false,
+  "sales": [
+    { "saleId": 1, "date": "2026-01-14", "quantity": 20 },
+    { "date": "2026-08-01", "quantity": 6 }
+  ]
+}
+
+### Remove the product image
+DELETE {{host}}/api/products/1/image
+
+### Delete a product
+DELETE {{host}}/api/products/7

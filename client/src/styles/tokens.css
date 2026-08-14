@@ -1,0 +1,132 @@
+/* ------------------------------------------------------------------
+   Design tokens
+   Palette: deep petrol ground, marigold for anything actionable,
+   raspberry reserved for the "on sale" tag, mint for units moved.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* Type */
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.875rem;
+  --text-2xl: 2.5rem;
+  --text-3xl: 3.25rem;
+
+  /* Spacing */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 2.75rem;
+  --sp-8: 4rem;
+
+  /* Shape */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 130ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+
+  /* Layout */
+  --rail-width: 244px;
+  --shell-max: 1440px;
+
+  /* Accents shared by both themes */
+  --marigold: #ffb43a;
+  --marigold-deep: #f09a12;
+  --raspberry: #ff5470;
+  --mint: #3fd9a4;
+  --sky: #63b3ed;
+}
+
+/* ---------------------------- Dark (default) ---------------------------- */
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0b1f24;
+  --bg-tint-a: rgba(255, 180, 58, 0.07);
+  --bg-tint-b: rgba(63, 217, 164, 0.06);
+
+  --surface: #102a31;
+  --surface-raised: #14343c;
+  --surface-sunken: #0a1b1f;
+
+  --line: #1f4a53;
+  --line-soft: #17393f;
+
+  --text: #eaf4f2;
+  --text-dim: #b4cbc9;
+  --muted: #7f9fa2;
+
+  --accent: var(--marigold);
+  --accent-ink: #0b1f24;
+  --accent-soft: rgba(255, 180, 58, 0.14);
+
+  --danger: #ff6b6b;
+  --danger-soft: rgba(255, 107, 107, 0.14);
+  --positive: var(--mint);
+  --positive-soft: rgba(63, 217, 164, 0.14);
+  --sale-soft: rgba(255, 84, 112, 0.16);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 10px 24px -12px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 28px 60px -24px rgba(0, 0, 0, 0.75);
+
+  --scrim: rgba(4, 15, 18, 0.72);
+}
+
+/* ------------------------------- Light --------------------------------- */
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #eef3f2;
+  --bg-tint-a: rgba(255, 180, 58, 0.16);
+  --bg-tint-b: rgba(63, 217, 164, 0.13);
+
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #e6edec;
+
+  --line: #cddad8;
+  --line-soft: #dfe8e7;
+
+  --text: #072026;
+  --text-dim: #2f4a4d;
+  --muted: #5d7a7c;
+
+  --accent: #cf8500;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(207, 133, 0, 0.12);
+
+  --danger: #d33d4f;
+  --danger-soft: rgba(211, 61, 79, 0.1);
+  --positive: #0f9b74;
+  --positive-soft: rgba(15, 155, 116, 0.12);
+  --sale-soft: rgba(214, 45, 82, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(11, 31, 36, 0.08);
+  --shadow-md: 0 12px 26px -16px rgba(11, 31, 36, 0.3);
+  --shadow-lg: 0 30px 60px -28px rgba(11, 31, 36, 0.35);
+
+  --scrim: rgba(11, 31, 36, 0.4);
+}

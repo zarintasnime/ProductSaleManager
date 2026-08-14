@@ -1,0 +1,77 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: var(--sp-4) var(--sp-4) var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* A thin coloured spine keeps the cards readable without four loud blocks. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--accent);
+}
+
+.card[data-tone='positive']::before {
+  background: var(--positive);
+}
+
+.card[data-tone='sale']::before {
+  background: var(--raspberry);
+}
+
+.card[data-tone='neutral']::before {
+  background: var(--line);
+}
+
+.card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.35rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--muted);
+}
+
+.card[data-tone='accent'] .card__icon {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.card[data-tone='positive'] .card__icon {
+  background: var(--positive-soft);
+  color: var(--positive);
+}
+
+.card[data-tone='sale'] .card__icon {
+  background: var(--sale-soft);
+  color: var(--raspberry);
+}
+
+.card__value {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.card__ghost {
+  height: 1.9rem;
+  width: 70%;
+  margin: 0.2rem 0;
+}
+
+.card__foot {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}

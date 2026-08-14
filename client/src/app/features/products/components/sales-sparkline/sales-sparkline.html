@@ -1,0 +1,9 @@
+@if (bars().length > 0) {
+  <div class="spark" role="img" aria-label="Sale volume over time">
+    @for (bar of bars(); track bar.key) {
+      <span class="spark__bar" [style.height.%]="bar.height" [title]="bar.label"></span>
+    }
+  </div>
+} @else {
+  <p class="spark__empty">No sales recorded</p>
+}

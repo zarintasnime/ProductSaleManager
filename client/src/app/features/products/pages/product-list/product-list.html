@@ -1,0 +1,118 @@
+<section class="page">
+  <header class="page__head">
+    <div>
+      <p class="eyebrow">Catalogue</p>
+      <h1 class="page__title">Products</h1>
+    </div>
+
+    <div class="page__headactions">
+      <button type="button" class="btn btn--ghost btn--sm" (click)="reload()" [disabled]="loading()">
+        <app-icon name="refresh" [size]="14" />
+        Refresh
+      </button>
+
+      <a class="btn btn--primary" routerLink="/products/new">
+        <app-icon name="plus" [size]="16" />
+        Add product
+      </a>
+    </div>
+  </header>
+
+  <p class="page__summary mono">
+    {{ totalCount() }} products · {{ onSaleCount() }} on sale ·
+    {{ totalUnitsSold() | units: 'units sold' }} · {{ inventoryValue() | money }} listed value
+  </p>
+
+  <div class="toolbar">
+    <label class="toolbar__search">
+      <app-icon name="search" [size]="16" />
+      <input
+        class="toolbar__input"
+        type="search"
+        placeholder="Search by name"
+        [value]="search()"
+        (input)="onSearch($event)"
+        aria-label="Search products by name"
+      />
+    </label>
+
+    <div class="toolbar__filters" role="group" aria-label="Filter by price status">
+      @for (option of filters; track option.value) {
+        <button
+          type="button"
+          class="segmented__option"
+          [attr.aria-pressed]="filter() === option.value"
+          (click)="setFilter(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+
+    <label class="toolbar__sort">
+      <span class="visually-hidden">Sort products</span>
+      <select class="input" [value]="sort()" (change)="onSortChange($event)">
+        @for (option of sortOptions; track option.value) {
+          <option [value]="option.value" [selected]="option.value === sort()">
+            {{ option.label }}
+          </option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (error()) {
+    <div class="notice">
+      <app-icon name="alert" [size]="16" />
+      <span>{{ error() }}</span>
+      <button type="button" class="btn btn--ghost btn--sm" (click)="reload()">Try again</button>
+    </div>
+  }
+
+  @if (loading() && products().length === 0) {
+    <div class="grid">
+      @for (item of skeletons; track item) {
+        <div class="skeleton grid__ghost"></div>
+      }
+    </div>
+  } @else if (filteredToNothing()) {
+    <app-empty-state
+      icon="search"
+      title="Nothing matches those filters"
+      message="Try a different search term, or clear the filters to see the whole catalogue."
+      actionLabel="Clear filters"
+      (action)="clearFilters()"
+    />
+  } @else if (products().length === 0 && !error()) {
+    <app-empty-state
+      title="Your shelf is empty"
+      message="Add your first product to start tracking prices and sales."
+      actionLabel="Add product"
+      (action)="addProduct()"
+    />
+  } @else {
+    <div class="grid">
+      @for (product of products(); track product.productId; let i = $index) {
+        <app-product-card
+          class="grid__item"
+          [style.animation-delay.ms]="i * 40"
+          [product]="product"
+          (deleteRequested)="pendingDelete.set($event)"
+        />
+      }
+    </div>
+  }
+</section>
+
+<app-confirm-dialog
+  [open]="pendingDelete() !== null"
+  title="Delete this product?"
+  [message]="
+    'Deleting ' +
+    (pendingDelete()?.productName ?? 'this product') +
+    ' also removes its sale history and image. This cannot be undone.'
+  "
+  confirmLabel="Delete product"
+  (confirmed)="confirmDelete()"
+  (cancelled)="pendingDelete.set(null)"
+/>

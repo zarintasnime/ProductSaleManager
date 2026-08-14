@@ -1,0 +1,41 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.editor__head,
+.editor__row {
+  display: grid;
+  grid-template-columns: 1fr 130px 2.25rem;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.editor__head {
+  padding: 0 0 0.15rem;
+}
+
+.editor__empty {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  padding: var(--sp-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line-soft);
+}
+
+.editor__add {
+  align-self: flex-start;
+  margin-top: var(--sp-2);
+}
+
+@media (max-width: 520px) {
+  .editor__head {
+    display: none;
+  }
+
+  .editor__row {
+    grid-template-columns: 1fr 90px 2.25rem;
+  }
+}

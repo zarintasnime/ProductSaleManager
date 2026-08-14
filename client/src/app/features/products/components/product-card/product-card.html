@@ -1,0 +1,56 @@
+<article class="card">
+  <div class="card__media">
+    @if (showImage()) {
+      <img
+        class="card__image"
+        [src]="imageUrl()"
+        [alt]="product().productName"
+        loading="lazy"
+        (error)="onImageError()"
+      />
+    } @else {
+      <div class="card__placeholder">
+        <app-icon name="image" [size]="22" />
+        <span>No image</span>
+      </div>
+    }
+
+    <span class="tag card__price mono">{{ product().price | money }}</span>
+
+    @if (product().onSale) {
+      <span class="tag tag--sale card__flag">On sale</span>
+    }
+  </div>
+
+  <div class="card__body">
+    <h3 class="card__name">{{ product().productName }}</h3>
+
+    <div class="card__meta">
+      <span class="chip">{{ product().size | productSize }}</span>
+      <span class="chip chip--positive">{{ product().totalUnitsSold | units: 'sold' }}</span>
+    </div>
+
+    <div class="card__chart">
+      <app-sales-sparkline [sales]="product().sales" />
+      <p class="card__chartfoot">
+        @if (product().lastSaleDate) {
+          {{ saleCount() }} sale{{ saleCount() === 1 ? '' : 's' }} · last
+          {{ product().lastSaleDate | date: 'd MMM yyyy' }}
+        } @else {
+          Waiting for the first sale
+        }
+      </p>
+    </div>
+  </div>
+
+  <footer class="card__actions">
+    <a class="btn btn--ghost btn--sm" [routerLink]="['/products', product().productId, 'edit']">
+      <app-icon name="pencil" [size]="14" />
+      Edit
+    </a>
+    <button type="button" class="btn btn--danger btn--sm" (click)="deleteRequested.emit(product())">
+      <app-icon name="trash" [size]="14" />
+      Delete
+    </button>
+  </footer>
+</article>

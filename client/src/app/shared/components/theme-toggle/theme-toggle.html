@@ -1,0 +1,9 @@
+<button
+  type="button"
+  class="toggle"
+  (click)="toggle()"
+  [attr.aria-label]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+>
+  <app-icon [name]="theme() === 'dark' ? 'sun' : 'moon'" [size]="16" />
+  <span class="toggle__label">{{ theme() === 'dark' ? 'Light' : 'Dark' }}</span>
+</button>

@@ -1,0 +1,34 @@
+# ---------------------------------------------------------------- Node
+node_modules/
+client/dist/
+client/.angular/
+client/out-tsc/
+npm-debug.log*
+yarn-error.log*
+
+# ------------------------------------------------------------- .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# ------------------------------------------------------------- Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# ------------------------------------------------------------- OS
+.DS_Store
+Thumbs.db
+
+# --------------------------------------------------- Runtime uploads
+# Seed images are committed; anything uploaded at runtime is not.
+server/ProductSaleApi/wwwroot/Pictures/*
+!server/ProductSaleApi/wwwroot/Pictures/macbook-air-m1.jpg
+!server/ProductSaleApi/wwwroot/Pictures/gemibook-pro-14.png
+!server/ProductSaleApi/wwwroot/Pictures/hp-pavilion-15.jpg
+!server/ProductSaleApi/wwwroot/Pictures/dell-inspiron-14.jpg
+!server/ProductSaleApi/wwwroot/Pictures/vortex-tower-pc.jpg
+!server/ProductSaleApi/wwwroot/Pictures/fusion-aio-24.png
